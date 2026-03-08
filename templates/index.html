@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Square a Number</title>
+</head>
+<style>
+    :root {
+        --bg-color: #fdfcf8;
+        --text-color: #1a1a1a;
+        --accent-color: #3d405b;
+        --secondary-text: #666;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        font-family: 'Georgia', serif; /* Classic Serif Font */
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 3rem;
+        font-weight: 400;
+        margin-bottom: 0.5rem;
+        letter-spacing: -1px;
+    }
+
+    p {
+        font-family: 'Helvetica Neue', Arial, sans-serif;
+        font-size: 1.1rem;
+        color: var(--secondary-text);
+        letter-spacing: 0.5px;
+        margin-bottom: 2.5rem;
+        text-transform: uppercase;
+    }
+
+    button {
+        background-color: var(--accent-color);
+        color: white;
+        border: none;
+        padding: 14px 40px;
+        font-size: 0.9rem;
+        font-family: 'Helvetica Neue', sans-serif;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        border-radius: 2px;
+    }
+
+    button:hover {
+        background-color: #1a1a1a;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    a {
+        text-decoration: none;
+        margin: 10px;
+    }
+</style>
+
+<body>
+    <h1>Welcome to Square a Number</h1>
+    <p>login and square your number</p>
+    <a href="/login"><button>Login</button></a>
+</body>
+</html>

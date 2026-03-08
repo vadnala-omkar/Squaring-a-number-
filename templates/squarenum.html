@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Square Number Page</title>
+</head>
+<style>
+    :root {
+        --bg-color: #fdfcf8;
+        --text-color: #1a1a1a;
+        --accent-color: #3d405b;
+        --secondary-text: #666;
+    }
+
+    body {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        font-family: 'Georgia', serif;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        font-weight: 400;
+        margin-bottom: 0.5rem;
+    }
+
+    p {
+        font-family: 'Helvetica Neue', Arial, sans-serif;
+        font-size: 0.9rem;
+        color: var(--secondary-text);
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 2rem;
+    }
+
+    form {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        align-items: center;
+    }
+
+    input[type="text"] {
+        padding: 12px;
+        border: none;
+        border-bottom: 2px solid var(--accent-color);
+        background: transparent;
+        font-size: 1.2rem;
+        font-family: 'Georgia', serif;
+        width: 120px;
+        text-align: center;
+        outline: none;
+    }
+
+    input[type="submit"] {
+        background-color: var(--accent-color);
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        font-family: 'Helvetica Neue', sans-serif;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: opacity 0.3s;
+    }
+
+    input[type="submit"]:hover {
+        opacity: 0.8;
+    }
+
+    .result-box {
+        margin-top: 3rem;
+        padding: 20px;
+        border: 1px solid #eee;
+        display: inline-block;
+        min-width: 250px;
+    }
+
+    .result-text {
+        font-size: 1.5rem;
+        color: var(--text-color);
+        text-transform: none; /* Keep result lowercase/normal */
+    }
+
+
+     .back-btn {
+        display: block;
+        margin: 2rem auto 0;
+        background: transparent;
+        color: var(--secondary-text);
+        border: 1px solid #ddd;
+        padding: 10px 20px;
+        font-family: 'Helvetica Neue', sans-serif;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+
+    .back-btn:hover {
+        background-color: #eee;
+        color: var(--text-color);
+        border-color: var(--text-color);
+    }
+
+</style>
+<body>
+    <div class="math-container">
+        {% if name %}
+            <h1>Welcome, {{ name }}!</h1>
+        {% else %}
+            <h1>Welcome to the Square Number Calculator!</h1>
+        {% endif %}
+    <h1>Maths Portal</h1>
+    <p>Compute the square of any number</p>
+    
+    <form action="/square" method="GET">
+        <input type="text" name="num" id="num" placeholder="00" required>
+        <input type="submit" name="btnnum" value="Calculate">
+    </form>   
+     <a href="/" style="text-decoration: none;">
+        <button type="button" class="back-btn">Back to Home</button>
+    </a>
+    {% if error %}
+        <p style="color: #bc4749; margin-top: 2rem;">{{ error }}</p>
+    {% endif %}
+
+    {% if result is not none %}
+        <div class="result-box">
+            <span class="result-text">The square of <strong>{{ number }}</strong> is <strong>{{ res }}</strong></span>
+        </div>
+    {% endif %}
+</div>
+</body>
+</html>

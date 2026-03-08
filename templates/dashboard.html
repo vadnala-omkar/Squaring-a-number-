@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    :root {
+        --bg-color: #fdfcf8;
+        --text-color: #1a1a1a;
+        --success-accent: #4a6741;
+        --error-red: #bc4749;
+        --secondary-text: #666;
+    }
+
+    body {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        font-family: 'Georgia', serif;
+        text-align: center;
+        /* Subtle entry animation */
+        animation: fadeIn 1.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .welcome-card {
+        border: 1px solid rgba(0,0,0,0.05);
+        padding: 4rem;
+        background: white;
+        box-shadow: 0 4px 30px rgba(0,0,0,0.02);
+    }
+
+    h1 {
+        font-size: 2.8rem;
+        font-weight: 400;
+        margin: 0;
+        color: var(--success-accent);
+    }
+
+    p {
+        font-family: 'Helvetica Neue', Arial, sans-serif;
+        font-size: 1rem;
+        color: var(--secondary-text);
+        letter-spacing: 1px;
+        margin-top: 1rem;
+        text-transform: uppercase;
+    }
+
+    .error-msg {
+        margin-top: 2rem;
+        padding: 10px;
+        font-family: 'Helvetica Neue', sans-serif;
+        font-size: 0.85rem;
+        color: var(--error-red);
+        border-top: 1px solid #eee;
+        text-transform: none;
+    }
+</style>
+<body>
+    <div class="welcome-card">
+        <h1>Welcome, {{ name }}!</h1>
+        <p>You have successfully logged in.</p>
+        
+        {% if error %}
+            <p class="error-msg">{{ error }}</p>
+        {% endif %}
+    </div>
+</body>
+</html>
